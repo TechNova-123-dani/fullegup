@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Outreaches &mdash; EGUP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EGUP - Enlightenment Gospel Unified Program. Spreading the Gospel across Kenya and beyond.">
+<link href="img/ergup.png" rel="icon">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+<link href="../cdn.jsdelivr.net/npm/bootstrap-icons%401.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{--gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;--navy:#0A1628;--navy-mid:#112240;--navy-light:#1A3461;--white:#ffffff;--text-light:rgba(255,255,255,0.85);--text-muted:rgba(255,255,255,0.55);--font-display:'Cinzel',serif;--font-body:'Raleway',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--navy);color:var(--white);overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--navy);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+#spinner{position:fixed;inset:0;z-index:99999;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s;}
+#spinner.hide{opacity:0;visibility:hidden;}
+.spin-cross{width:50px;height:50px;position:relative;animation:spinC 1.5s ease-in-out infinite;}
+.spin-cross::before,.spin-cross::after{content:'';position:absolute;background:var(--gold);border-radius:3px;}
+.spin-cross::before{width:7px;height:100%;left:50%;transform:translateX(-50%);}
+.spin-cross::after{width:100%;height:7px;top:50%;transform:translateY(-50%);}
+@keyframes spinC{0%,100%{transform:rotate(0deg);opacity:1}50%{transform:rotate(90deg);opacity:.5}}
+#mainNav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;transition:all .4s;background:transparent;}
+#mainNav.scrolled{background:rgba(10,22,40,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.2);box-shadow:0 4px 30px rgba(0,0,0,.4);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;}
+.nav-logo img{height:68px;transition:transform .3s;}
+.nav-logo img:hover{transform:scale(1.05);}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li{position:relative;}
+.nav-links a{color:var(--text-light);text-decoration:none;font-family:var(--font-body);font-weight:500;font-size:.86rem;letter-spacing:.5px;padding:8px 12px;border-radius:6px;transition:all .3s;display:flex;align-items:center;gap:4px;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links .ddmenu{position:absolute;top:100%;left:0;background:rgba(10,22,40,.98);backdrop-filter:blur(20px);border:1px solid rgba(201,168,76,.2);border-radius:10px;min-width:200px;padding:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s;list-style:none;}
+.nav-links li:hover .ddmenu{opacity:1;visibility:visible;transform:translateY(0);}
+.nav-links .ddmenu a{padding:8px 14px;font-size:.83rem;border-radius:6px;color:var(--text-light);}
+.nav-links .ddmenu a:hover{background:rgba(201,168,76,.12);color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy)!important;font-weight:700!important;padding:9px 18px!important;border-radius:8px!important;font-size:.82rem!important;box-shadow:0 4px 15px rgba(201,168,76,.3);}
+.nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 6px 25px rgba(201,168,76,.5)!important;color:var(--navy)!important;}
+.nav-toggle{display:none;background:none;border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:7px 11px;border-radius:6px;cursor:pointer;font-size:1rem;}
+@media(max-width:991px){
+  .nav-toggle{display:block;}
+  .nav-links{display:none;flex-direction:column;align-items:flex-start;position:absolute;top:78px;left:0;right:0;background:rgba(10,22,40,.98);backdrop-filter:blur(20px);padding:16px;gap:3px;border-bottom:1px solid rgba(201,168,76,.2);}
+  .nav-links.open{display:flex;}
+  .nav-links .ddmenu{position:static;opacity:1;visibility:visible;transform:none;background:rgba(255,255,255,.04);margin-top:3px;margin-left:10px;}
+  .nav-cta{margin-top:6px;}}
+.page-hero{padding-top:160px;padding-bottom:70px;background:linear-gradient(135deg,rgba(10,22,40,.95),rgba(10,22,40,.8)),url('img/v7.jpg') center/cover no-repeat;text-align:center;border-bottom:1px solid rgba(201,168,76,.15);}
+.page-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:var(--white);margin-bottom:12px;}
+.page-hero h1 span{color:var(--gold);}
+.breadcrumb{display:flex;justify-content:center;gap:8px;list-style:none;font-size:.82rem;color:var(--text-muted);}
+.breadcrumb a{color:var(--gold-light);text-decoration:none;}
+.breadcrumb li:not(:last-child)::after{content:' ›';color:var(--gold);margin-left:8px;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+section{padding:80px 0;}
+.sec-label{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+.sec-label::before,.sec-label::after{content:'';width:26px;height:1px;background:var(--gold);}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:16px;}
+.sec-title span{color:var(--gold);}
+.sec-desc{font-size:.95rem;line-height:1.82;color:rgba(255,255,255,.62);}
+.gold-bar{width:50px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0;}
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.22,1,.36,1);}
+.reveal.left{transform:translateX(-28px);}
+.reveal.right{transform:translateX(28px);}
+.reveal.visible{opacity:1;transform:translate(0);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-family:var(--font-body);font-weight:700;padding:13px 32px;border-radius:8px;text-decoration:none;font-size:.92rem;box-shadow:0 8px 25px rgba(201,168,76,.4);transition:all .3s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(201,168,76,.6);color:var(--navy);}
+.btn-outline-gold{background:transparent;color:var(--gold-light);font-family:var(--font-body);font-weight:600;padding:13px 32px;border-radius:8px;text-decoration:none;font-size:.92rem;border:1.5px solid rgba(201,168,76,.5);transition:all .3s;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline-gold:hover{background:rgba(201,168,76,.1);color:var(--gold);border-color:var(--gold);transform:translateY(-3px);}
+.ticker-wrap{background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);padding:24px 0;overflow:hidden;}
+.ticker-track{display:flex;gap:60px;animation:tick 35s linear infinite;white-space:nowrap;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-item{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;}
+.t-verse{font-style:italic;font-size:.91rem;color:var(--text-light);}
+.t-ref{color:var(--gold);font-weight:600;font-size:.82rem;}
+.t-sep{color:var(--gold);font-size:.66rem;}
+footer{background:#020F2A;border-top:1px solid rgba(201,168,76,.15);padding:65px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:44px;}
+@media(max-width:992px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:576px){.footer-grid{grid-template-columns:1fr;}}
+.f-logo{font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--gold);margin-bottom:12px;line-height:1;}
+.f-logo span{color:var(--white);}
+.f-desc{font-size:.84rem;color:var(--text-muted);line-height:1.8;margin-bottom:20px;}
+.f-socials{display:flex;gap:8px;}
+.soc-btn{width:35px;height:35px;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:.87rem;transition:all .3s;}
+.soc-btn:hover{background:rgba(201,168,76,.15);color:var(--gold);border-color:var(--gold);}
+footer h5{font-family:var(--font-display);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.f-links{list-style:none;}
+.f-links li{margin-bottom:8px;}
+.f-links a{color:var(--text-muted);text-decoration:none;font-size:.84rem;transition:color .3s;display:flex;align-items:center;gap:5px;}
+.f-links a::before{content:'›';color:var(--gold);}
+.f-links a:hover{color:var(--gold);}
+.f-nl p{font-size:.84rem;color:var(--text-muted);margin-bottom:12px;}
+.nl-form{display:flex;gap:7px;}
+.nl-form input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:8px;padding:10px 13px;color:var(--white);font-size:.84rem;outline:none;transition:border-color .3s;}
+.nl-form input:focus{border-color:var(--gold);}
+.nl-form input::placeholder{color:rgba(255,255,255,.28);}
+.nl-form button{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);border:none;border-radius:8px;padding:10px 14px;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s;white-space:nowrap;}
+.nl-form button:hover{transform:translateY(-2px);}
+.f-join{margin-top:20px;padding:16px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:10px;}
+.f-join p:first-child{color:var(--gold);font-weight:700;font-size:.82rem;margin-bottom:5px;}
+.f-join p:last-of-type{color:rgba(255,255,255,.55);font-size:.79rem;margin-bottom:10px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);margin-top:44px;padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{font-size:.79rem;color:var(--text-muted);margin:0;}
+#btt{position:fixed;bottom:26px;right:26px;z-index:999;width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;opacity:0;visibility:hidden;transition:all .3s;box-shadow:0 5px 16px rgba(201,168,76,.4);}
+#btt.show{opacity:1;visibility:visible;}
+#btt:hover{transform:translateY(-3px);}
+.tc{text-align:center;}
+</style>
+<style>
+.outreach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:992px){.outreach-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:576px){.outreach-grid{grid-template-columns:1fr;}}
+.out-card{position:relative;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 24px;transition:all .4s;}
+.out-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.out-card:hover{background:rgba(201,168,76,.05);border-color:rgba(201,168,76,.28);transform:translateY(-6px);box-shadow:0 15px 40px rgba(0,0,0,.28);}
+.out-card:hover::after{transform:scaleX(1);}
+.out-ico{width:58px;height:58px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:all .3s;}
+.out-card:hover .out-ico{background:rgba(201,168,76,.2);transform:scale(1.06);}
+.out-card h3{font-family:var(--font-body);font-weight:700;font-size:1.05rem;color:var(--white);margin-bottom:12px;}
+.out-card p{font-size:.86rem;color:var(--text-muted);line-height:1.75;margin:0;}
+.scripture-card{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.15);border-radius:14px;padding:30px;text-align:center;margin-bottom:20px;}
+.scripture-ref{font-family:var(--font-display);font-size:.9rem;color:var(--gold);margin-bottom:10px;}
+.scripture-text{font-style:italic;font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.8;}
+</style>
+</head>
+<body>
+<div id="spinner"><div class="spin-cross"></div></div>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="img/ergup.png" alt="EGUP"></a>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us <i class="fas fa-chevron-down" style="font-size:.62rem"></i></a>
+        <ul class="ddmenu">
+          <li><a href="about.html">About EGUP</a></li>
+          <li><a href="vision.html">Vision &amp; Mission</a></li>
+          <li><a href="core-values.html" class="active">Our Outreaches</a></li>
+          <li><a href="team.html">Ministry Life</a></li>
+          <li><a href="partners.html">Our Partners</a></li>
+          <li><a href="history.html">Life at EGUP</a></li>
+        </ul>
+      </li>
+      <li><a href="programmes.html">Events</a></li>
+      <li>
+        <a href="#">EGUP Media <i class="fas fa-chevron-down" style="font-size:.62rem"></i></a>
+        <ul class="ddmenu">
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="library.html">Library</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://egup-production.up.railway.app/register" target="_blank" class="nav-cta">&#10022; Join EGUP &mdash; KSh 100</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-hero">
+  <h1>Our <span>Outreaches</span></h1>
+  <ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li>Our Outreaches</li></ol>
+</div>
+
+<section style="background:var(--navy)">
+  <div class="container">
+    <div class="tc" style="margin-bottom:56px">
+      <div class="sec-label" style="justify-content:center">How We Serve</div>
+      <h2 class="sec-title">Our Ministry <span>Outreaches</span></h2>
+      <p class="sec-desc" style="margin:0 auto;max-width:600px">Six powerful expressions of the Gospel &mdash; each one a vessel carrying the love and truth of Christ to communities across Kenya and the world.</p>
+    </div>
+    <div class="outreach-grid">
+      <div class="out-card reveal"><div class="out-ico">&#127925;</div><h3>Music Ministry</h3><p>Worship and praise through anointed music that opens hearts to the Gospel. Our music teams lead communities into God's presence through songs, instruments, and creative expressions of faith.</p></div>
+      <div class="out-card reveal"><div class="out-ico">&#128682;</div><h3>Door-to-Door Evangelism</h3><p>Taking the message of salvation directly to families &mdash; house by house, community by community, until every home hears the Good News of Christ. Personal, direct, and transformative.</p></div>
+      <div class="out-card reveal"><div class="out-ico">&#128591;</div><h3>Prayer Walks</h3><p>Strategic intercession over towns and communities. We walk through regions, pray over homes and businesses, and believe God for spiritual revival and lasting transformation.</p></div>
+      <div class="out-card reveal"><div class="out-ico">&#128214;</div><h3>Word Ministry</h3><p>Teaching and preaching the Word of God with power and clarity. We disciple believers and introduce the unsaved to the life-changing truth of Scripture through anointed teaching.</p></div>
+      <div class="out-card reveal"><div class="out-ico">&#127917;</div><h3>Drama &amp; Dance</h3><p>Creative arts as a Gospel tool. Powerful drama performances and worship dance communicate Christ's message in captivating, culturally relevant ways that connect with all generations.</p></div>
+      <div class="out-card reveal"><div class="out-ico">&#127758;</div><h3>Cross-Border Fellowship</h3><p>Beyond Kenya's borders &mdash; connecting believers globally in a shared mission to see the Gospel reach every nation, tribe, and tongue of the earth through united fellowships.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy-mid)">
+  <div class="container">
+    <div class="tc" style="margin-bottom:50px">
+      <div class="sec-label" style="justify-content:center">Word of God</div>
+      <h2 class="sec-title">Scriptures That <span>Guide Us</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="reveal">
+      <div class="scripture-card"><div class="scripture-ref">Mark 16:15</div><p class="scripture-text">"Go into all the world and preach the Gospel to all creation."</p></div>
+      <div class="scripture-card"><div class="scripture-ref">Matthew 28:19</div><p class="scripture-text">"Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit."</p></div>
+      <div class="scripture-card"><div class="scripture-ref">Isaiah 61:1</div><p class="scripture-text">"The Spirit of the Lord is upon me, because He has anointed me to proclaim good news to the poor."</p></div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a href="https://egup-production.up.railway.app/register" target="_blank" class="btn-gold"><i class="fas fa-user-plus"></i> Join the Outreach &mdash; KSh 100</a>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:768px){section .container div[style*="repeat(3,1fr)"]{display:block!important;} .scripture-card{margin-bottom:16px;}}</style>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Go into all the world and preach the Gospel to all creation."</span><span class="t-ref">&mdash; Mark 16:15</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Let everything that has breath praise the Lord."</span><span class="t-ref">&mdash; Psalm 150:6</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Declare His glory among the nations, His wonders among all peoples."</span><span class="t-ref">&mdash; Psalm 96:3</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Faith comes by hearing, and hearing through the word of Christ."</span><span class="t-ref">&mdash; Romans 10:17</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Go into all the world and preach the Gospel to all creation."</span><span class="t-ref">&mdash; Mark 16:15</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Let everything that has breath praise the Lord."</span><span class="t-ref">&mdash; Psalm 150:6</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Declare His glory among the nations, His wonders among all peoples."</span><span class="t-ref">&mdash; Psalm 96:3</span></div>
+    <div class="t-item"><span class="t-sep">&#10022;</span><span class="t-verse">"Faith comes by hearing, and hearing through the word of Christ."</span><span class="t-ref">&mdash; Romans 10:17</span></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">EG<span>UP</span></div>
+        <p class="f-desc">An annual inter-fellowship program spearheaded by Bless A Soul International, dedicated to spreading the Gospel of Christ across Kenya's 47 counties and fostering cross-border fellowships.</p>
+        <div class="f-socials">
+          <a href="https://twitter.com/egupkenya" target="_blank" class="soc-btn"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/share/16JgKpcEiY/" target="_blank" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/egupkenya" target="_blank" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul class="f-links">
+          <li><a href="about.html">About EGUP</a></li>
+          <li><a href="vision.html">Vision &amp; Mission</a></li>
+          <li><a href="programmes.html">Events</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Our Ministries</h5>
+        <ul class="f-links">
+          <li><a href="programmes.html">Music Ministry</a></li>
+          <li><a href="programmes.html">Door-to-Door Evangelism</a></li>
+          <li><a href="programmes.html">Prayer Walks</a></li>
+          <li><a href="programmes.html">Word Ministry</a></li>
+          <li><a href="programmes.html">Drama &amp; Dance</a></li>
+          <li><a href="https://egup-production.up.railway.app/register" target="_blank">Join EGUP</a></li>
+        </ul>
+      </div>
+      <div class="f-nl">
+        <h5>Stay Updated</h5>
+        <p>Receive updates about our programs, events, and ministry news.</p>
+        <div class="nl-form">
+          <input type="email" placeholder="Your email">
+          <button>Subscribe</button>
+        </div>
+        <div class="f-join">
+          <p>&#10022; Join EGUP Today</p>
+          <p>Register online &mdash; KSh 100 via M-Pesa</p>
+          <a href="https://egup-production.up.railway.app/register" target="_blank" class="btn-gold" style="font-size:.8rem;padding:9px 18px">Register Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 EGUP &mdash; Enlightenment Gospel Unified Program. All Rights Reserved.</p>
+      <p>Designed by MeitaTech Solutions</p>
+    </div>
+  </div>
+</footer>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script src="../code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="../cdn.jsdelivr.net/npm/bootstrap%405.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+window.addEventListener('load',()=>setTimeout(()=>{const s=document.getElementById('spinner');if(s)s.classList.add('hide');},500));
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>60);const b=document.getElementById('btt');if(b)b.classList.toggle('show',scrollY>300);});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+const revs=document.querySelectorAll('.reveal');
+const rio=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');}),{threshold:.1});
+revs.forEach(r=>rio.observe(r));
+</script>
+</body>
+</html>

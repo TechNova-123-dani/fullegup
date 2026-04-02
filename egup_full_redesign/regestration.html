@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EGUP Registration</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #F7F9FC;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    h3 {
+      margin-top: 25px;
+      color: #FF7A1A;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 10px;
+    }
+
+    input, select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      background: linear-gradient(135deg,#FF7A1A,#FFB067);
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>EGUP Registration</h2>
+
+  <form id="egupForm">
+
+    <!-- BIO DATA -->
+    <h3>Bio Data</h3>
+    <div class="grid">
+      <input name="first_name" placeholder="First Name" required>
+      <input name="middle_name" placeholder="Middle Name">
+      <input name="last_name" placeholder="Last Name" required>
+
+      <input name="phone" placeholder="Phone" required>
+      <input name="email" placeholder="Email" required>
+
+      <select name="gender">
+        <option value="">Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <input name="location" placeholder="Current Location">
+      <input name="home_location" placeholder="Home Location">
+      <input name="religion" placeholder="Religion">
+      <input name="church_name" placeholder="Church Name">
+    </div>
+
+    <!-- PROFESSIONAL -->
+    <h3>Professional & Skills</h3>
+    <div class="grid">
+      <input name="profession" placeholder="Profession">
+      <input name="experience" placeholder="Experience">
+      <input name="skills" placeholder="Skills">
+      <input name="gift" placeholder="Gift / Talent">
+    </div>
+
+    <!-- NEXT OF KIN -->
+    <h3>Next of Kin</h3>
+    <div class="grid">
+      <input name="ref_name" placeholder="Reference Name">
+      <input name="ref_phone" placeholder="Reference Phone">
+    </div>
+
+    <!-- DEPARTMENT -->
+    <h3>Department</h3>
+    <select name="department" required>
+      <option value="">Select Department</option>
+      <option value="media">Media</option>
+      <option value="music">Music</option>
+      <option value="intercessory">Intercessory</option>
+      <option value="evangelism">Evangelism</option>
+      <option value="usher">Usher & Protocol</option>
+    </select>
+
+    <button type="submit">Register & Pay</button>
+
+  </form>
+</div>
+
+<script>
+    const supabaseClient = supabase.createClient(
+  "sb_publishable_ukkX2YbSucVmEnpRkRdfNQ_FuAz4Eke",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjendjeXZlYWpmbmJ2dXV2dXloIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNjUzNTAsImV4cCI6MjA4OTk0MTM1MH0.Cx-doH5wIev2G3FH080xjkhkPQrRIFyPH09nifLMRbE"
+);
+
+const PAYSTACK_LINK = "https://paystack.com/pay/https://paystack.shop/pay/ew30fhdgud";
+
+document.getElementById("egupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const f = e.target;
+
+  const data = {
+    first_name: f.first_name.value,
+    middle_name: f.middle_name.value,
+    last_name: f.last_name.value,
+    phone: f.phone.value,
+    email: f.email.value,
+    gender: f.gender.value,
+    location: f.location.value,
+    home_location: f.home_location.value,
+    religion: f.religion.value,
+    church_name: f.church_name.value,
+
+    profession: f.profession.value,
+    experience: f.experience.value,
+    skills: f.skills.value,
+    gift: f.gift.value,
+
+    ref_name: f.ref_name.value,
+    ref_phone: f.ref_phone.value,
+
+    department: f.department.value,
+
+    payment_status: "pending"
+  };
+
+  localStorage.setItem("egup_user", JSON.stringify(data));
+
+  alert("Redirecting to payment...");
+
+  window.location.href = PAYSTACK_LINK;
+});
+</script>
+
+</body>
+</html>
